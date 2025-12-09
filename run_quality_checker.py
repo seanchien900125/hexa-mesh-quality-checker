@@ -60,7 +60,7 @@ def parse_args() -> argparse.Namespace:
     )
 
     parser.add_argument(
-        "--save",
+        "--no-save",
         action="store_true",
         help="Do not save results to CSV file",
     )
@@ -89,7 +89,7 @@ def main(args: argparse.Namespace) -> None:
     runner.run(
         input_path=args.input_path,
         output_path=args.output_path,
-        save_csv=args.save
+        save_csv=not args.no_save
     )
 
 
